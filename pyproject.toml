@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ipmiaudit"
+version = "1.0.0"
+description = "Audit baseboard management controllers (iDRAC, iLO, XCC / IMM, Supermicro, ...) over IPMI: cipher suite 0 authentication bypass, the IPMI 2.0 RAKP flaw that gives out a crackable hash for any valid user, anonymous / null-user login, weak IPMI 1.5 authentication and the BMC vendor — without ever requesting a hash."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "ipmi", "bmc", "idrac", "ilo", "rakp", "cipher-zero"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/IPMIAudit"
+Issues = "https://github.com/BegdeBekir/IPMIAudit/issues"
+
+[project.scripts]
+ipmiaudit = "ipmiaudit.cli:main"
+
+[tool.setuptools]
+packages = ["ipmiaudit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
