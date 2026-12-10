@@ -4,6 +4,10 @@
 
 **Audit baseboard management controllers (iDRAC, iLO, XCC / IMM, Supermicro, ...) over IPMI: cipher suite 0 authentication bypass, the IPMI 2.0 RAKP flaw that gives out a crackable hash for any valid user, anonymous / null-user login, weak IPMI 1.5 authentication and the BMC vendor — without ever requesting a hash.**
 
+![IPMIAudit — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 A BMC is the server's out-of-band console: power, keyboard / video, virtual media and its own user accounts. IPMI
 over LAN (UDP 623) exposes it with protocol-level weaknesses that need no exploit:
 
